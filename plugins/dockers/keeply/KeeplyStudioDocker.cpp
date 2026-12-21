@@ -127,7 +127,7 @@ QIcon KeeplyStudioDocker::icon(IconId id, const QColor &color)
         break;
     }
     case IconFrameBorder:
-        p.setPen(QPen(color, 9.0, Qt::SolidLine, Qt::MiterJoin));
+        p.setPen(QPen(color, 9.0, Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
         p.drawRect(QRectF(12, 12, 40, 40));
         break;
     case IconClipToFrame: {
