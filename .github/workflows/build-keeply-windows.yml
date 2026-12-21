@@ -70,7 +70,7 @@ jobs:
         working-directory: C:\k
         run: |
           call env.bat
-          cmake -S "%GITHUB_WORKSPACE%\src" -B C:\k\build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DKRITA_TESTING=OFF -DHAVE_OPENEXR=OFF -DHAVE_KRITA_GMIC=OFF -DCMAKE_DISABLE_FIND_PACKAGE_OpenColorIO=TRUE
+          cmake -S "%GITHUB_WORKSPACE%\src" -B C:\k\build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DKRITA_TESTING=OFF -DHAVE_OPENEXR=OFF -DHAVE_KRITA_GMIC=OFF -DCMAKE_DISABLE_FIND_PACKAGE_OpenColorIO=TRUE -DCMAKE_C_COMPILER=C:\Tools\llvm-mingw-20251118-ucrt-x86_64\bin\clang.exe -DCMAKE_CXX_COMPILER=C:\Tools\llvm-mingw-20251118-ucrt-x86_64\bin\clang++.exe
           cmake --build C:\k\build --parallel 2
 
       - name: Package native executable
