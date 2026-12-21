@@ -33,8 +33,11 @@ jobs:
           git clone --depth 1 https://invent.kde.org/packaging/krita-deps-management.git C:\k\krita-deps-management
           git clone --depth 1 https://invent.kde.org/packaging/krita-ci-utilities.git C:\k\krita-deps-management\ci-utilities
           python -m pip install --upgrade pip
+          python -m venv C:\k\PythonEnv
+          C:\k\PythonEnv\Scripts\python.exe -m pip install --upgrade pip
           python -m pip install -r C:\k\krita-deps-management\requirements.txt
-          python -m pip install -r C:\k\krita-deps-management\ci-utilities\requirements-windows.txt
+          C:\k\PythonEnv\Scripts\python.exe -m pip install -r C:\k\krita-deps-management\requirements.txt
+          C:\k\PythonEnv\Scripts\python.exe -m pip install -r C:\k\krita-deps-management\ci-utilities\requirements-windows.txt
 
       - name: Download LLVM-MinGW and Ninja
         shell: pwsh
