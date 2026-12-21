@@ -48,7 +48,7 @@ jobs:
           Expand-Archive C:\k\llvm-mingw.zip -DestinationPath C:\k\tools
           $llvm = Get-ChildItem C:\k\tools -Directory | Where-Object { $_.Name -like 'llvm-mingw-*ucrt-x86_64' } | Select-Object -First 1
           if (-not $llvm) { throw 'LLVM-MinGW directory not found after extraction' }
-          Rename-Item $llvm.FullName C:\k\llvm-mingw
+          Move-Item -LiteralPath $llvm.FullName -Destination C:\k\llvm-mingw
           choco install ninja --no-progress -y
 
       - name: Fetch KDE dependencies
