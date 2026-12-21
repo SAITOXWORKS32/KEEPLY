@@ -20,7 +20,7 @@ jobs:
       - name: Checkout KEEPLY
         uses: actions/checkout@v4
         with:
-          path: C:\k\src
+          path: src
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -67,7 +67,7 @@ jobs:
         working-directory: C:\k
         run: |
           call env.bat
-          cmake -S C:\k\src -B C:\k\build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DKRITA_TESTING=OFF -DHAVE_OPENEXR=OFF -DHAVE_KRITA_GMIC=OFF
+          cmake -S "%GITHUB_WORKSPACE%\src" -B C:\k\build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DKRITA_TESTING=OFF -DHAVE_OPENEXR=OFF -DHAVE_KRITA_GMIC=OFF
           cmake --build C:\k\build --parallel 2
 
       - name: Package native executable
