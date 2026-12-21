@@ -1,0 +1,9 @@
+{
+    "Id": "KEEPLY Studio",
+    "Type": "Service",
+    "X-KDE-Library": "kritakeeply",
+    "X-KDE-ServiceTypes": [
+        "Krita/Dock"
+    ],
+    "X-Krita-Version": "28"
+}

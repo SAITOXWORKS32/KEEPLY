@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE actions>
+<actions>
+  <Actions category="KEEPLY" i18n_context="Action Category">
+    <text>KEEPLY</text>
+    <Action name="keeply_mouse_assist">
+      <icon></icon>
+      <text>Uso Manual (Mouse Assist)</text>
+      <whatsThis>Straightens shaky mouse lines, smooths curves and simulates pen pressure.</whatsThis>
+      <toolTip>Uso Manual: corrige o traço do mouse ao soltar o clique</toolTip>
+      <iconText>Uso Manual</iconText>
+      <activationFlags>10000</activationFlags>
+      <activationConditions>0</activationConditions>
+      <shortcut>Ctrl+Alt+M</shortcut>
+      <isCheckable>true</isCheckable>
+      <statusTip>Toggle KEEPLY mouse assist</statusTip>
+    </Action>
+    <Action name="keeply_snap_ruler">
+      <icon></icon>
+      <text>Snap Magnético à Régua</text>
+      <whatsThis>Snaps the brush to the active ruler.</whatsThis>
+      <toolTip>Snap magnético à régua ativa</toolTip>
+      <iconText>Snap</iconText>
+      <activationFlags>10000</activationFlags>
+      <activationConditions>0</activationConditions>
+      <shortcut>Ctrl+Alt+R</shortcut>
+      <isCheckable>true</isCheckable>
+      <statusTip>Toggle snap to ruler</statusTip>
+    </Action>
+  </Actions>
+</actions>
