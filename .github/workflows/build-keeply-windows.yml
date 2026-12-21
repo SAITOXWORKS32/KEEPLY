@@ -1,0 +1,46 @@
+name: Build KEEPLY Windows Installer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout KEEPLY repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC Compiler
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Qt and Build Tools
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '5.15.2'
+          arch: 'win64_msvc2019_64'
+          modules: 'qtmultimedia qtimageformats qtsvg qttools qtwinextras'
+
+      - name: Configure CMake for KEEPLY
+        run: |
+          mkdir build
+          cd build
+          cmake .. -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+
+      - name: Compile KEEPLY
+        run: |
+          cd build
+          cmake --build . --config Release --parallel
+
+      - name: Package KEEPLY Windows
+        run: |
+          mkdir release_keeply
+          copy build\bin\*.exe release_keeply\
+          copy build\bin\*.dll release_keeply\
+
+      - name: Upload KEEPLY Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KEEPLY-Windows-x64
+          path: release_keeply/
